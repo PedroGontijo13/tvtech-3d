@@ -79,12 +79,14 @@ main{position:relative;z-index:5}
 .feature-card:hover .glare{opacity:1}
 
 .board{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-.col{background:var(--card);padding:1rem;min-height:11rem;position:relative;clip-path:var(--chamfer);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .4s}
+/* chamfer lives on ::before so the lead card is never clipped when it moves between columns */
+.col{padding:1rem;min-height:11rem;position:relative}
+.col::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--card);clip-path:var(--chamfer);box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .4s}
 .col h3{font-size:.75rem;letter-spacing:.12em;color:var(--mut);margin-bottom:1rem}
 .slot{min-height:4.5rem}
 .lead{background:var(--muted);padding:.9rem 1rem;position:relative;z-index:3;will-change:transform;box-shadow:inset 0 0 0 1px var(--mag),0 0 18px #ff2bd633}
 .lead b{display:block;font-family:var(--display);font-size:.85rem}.lead span{color:var(--mut);font-size:.8rem}
-.col.win.hit{box-shadow:inset 0 0 0 1px var(--neon),0 0 40px #00ff8833}
+.col.win.hit::before{box-shadow:inset 0 0 0 1px var(--neon),0 0 40px #00ff8833}
 .toast{position:absolute;right:1rem;bottom:1rem;background:var(--neon);color:#001a0d;font-family:var(--display);font-weight:800;font-size:.75rem;letter-spacing:.05em;padding:.4rem .7rem;opacity:0}
 .steps{display:flex;gap:.75rem;list-style:none;justify-content:center;margin-top:2.5rem;color:var(--mut);font-size:.85rem;flex-wrap:wrap}
 .steps li{padding:.4rem .9rem;background:#07070fcc;box-shadow:inset 0 0 0 1px var(--line);transition:.3s}
